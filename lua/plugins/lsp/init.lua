@@ -103,7 +103,9 @@ return {
         vim.lsp.config("*", { capabilities = opts.capabilities })
       end
 
-      vim.lsp.enable "roslyn_ls"
+      if require("plugins.mason.prerequisites").roslyn_available() then
+        vim.lsp.enable "roslyn_ls"
+      end
 
       vim.api.nvim_create_autocmd("LspAttach", {
         desc = "Unified LSP setup",
